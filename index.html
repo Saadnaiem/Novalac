@@ -245,10 +245,8 @@
             backdrop-filter: blur(16px);
         }
         .download-btn {
-            position: fixed;
-            top: clamp(1.25rem, 3vw, 2.1rem);
-            right: clamp(1.25rem, 3vw, 2.1rem);
-            z-index: 1100;
+            position: relative;
+            z-index: 5;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -274,6 +272,12 @@
             opacity: 0.6;
             cursor: wait;
             box-shadow: none;
+        }
+        .download-footer {
+            display: flex;
+            justify-content: center;
+            margin: clamp(2.4rem, 6vh, 3.6rem) auto clamp(3.4rem, 8vh, 5rem);
+            padding: 0 clamp(1.2rem, 3vw, 2rem);
         }
         body.pdf-exporting {
             overflow: hidden;
@@ -349,15 +353,16 @@
                 font-size: 0.75rem;
             }
             .download-btn {
-                top: 0.8rem;
-                right: 50%;
-                transform: translateX(50%);
-                width: calc(100% - 2.6rem);
+                width: 100%;
                 font-size: 0.78rem;
                 padding: 0.75rem 1.2rem;
             }
             .download-btn:hover:not([disabled]) {
-                transform: translateX(50%) translateY(-2px);
+                transform: translateY(-2px);
+            }
+            .download-footer {
+                margin: clamp(2rem, 6vh, 3rem) auto clamp(2.8rem, 7vh, 4rem);
+                padding: 0 1.2rem;
             }
             .pdf-overlay .pdf-overlay-content {
                 width: calc(100% - 3rem);
@@ -773,7 +778,6 @@
 </head>
 <body class="bg-gray-50 text-gray-800">
 
-    <button id="download-pdf-btn" class="download-btn" type="button" data-html2canvas-ignore="true">Download PDF</button>
     <div id="pdf-overlay" class="pdf-overlay" data-html2canvas-ignore="true">
         <div class="pdf-overlay-content">
             <div class="pdf-overlay-title">Preparing your PDF</div>
@@ -1211,6 +1215,10 @@
                 </div>
             </div>
         </section>
+
+        <div class="download-footer" data-html2canvas-ignore="true">
+            <button id="download-pdf-btn" class="download-btn" type="button" data-html2canvas-ignore="true">Download PDF</button>
+        </div>
 
     </main>
 
