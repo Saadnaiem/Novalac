@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Habib Pharmacy - Strategic Partnership Meeting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js Datalabels Plugin for displaying values on bars -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <!-- html2canvas for downloading the chart as an image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        :root {
+            --primary-green: #00843D;
+            --secondary-green: #5DBB63;
+        }
+        html {
+            height: 100%;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            font-size: 15px;
+            min-height: 100%;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+        }
+        body::-webkit-scrollbar {
+            width: 10px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background: rgba(15, 118, 110, 0.35);
+            border-radius: 9999px;
+        }
+        .section-icon {
+            width: 48px;
+            height: 48px;
+        }
+        .slide {
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(2.6rem, 7vh, 4.5rem) clamp(1.4rem, 3vw, 2.6rem);
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            background-color: #ecf8f1 !important;
+            min-height: 100vh;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            overflow-y: auto;
+        }
+        .slide:last-child {
+            border-bottom: none;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary-green), var(--secondary-green));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .slide-subtitle {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        .slide--inverted .slide-subtitle {
+            color: #bbf7d0;
+        }
+        .slide h1 {
+            font-size: clamp(2.6rem, 3.4vw, 4.2rem);
+            line-height: 1.1;
+        }
+        .slide h2 {
+            font-size: clamp(2rem, 3vw, 3.2rem);
+            line-height: 1.15;
+        }
+        .slide h3 {
+            font-size: clamp(1.5rem, 2vw, 2.1rem);
+            line-height: 1.2;
+        }
+        .slide p,
+        .slide li {
+            font-size: clamp(0.95rem, 1.15vw, 1.25rem);
+            line-height: 1.75;
+        }
+        .slide small,
+        .slide cite,
+        .slide span.text-xs {
+            font-size: clamp(0.8rem, 0.95vw, 1rem);
+            line-height: 1.6;
+        }
+        .slide .slide-logo {
+            position: absolute;
+            top: 2.5rem;
+            left: 3rem;
+            width: clamp(220px, 22vw, 340px);
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+            opacity: 0.98;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            background-color: transparent;
+        }
+        #start-welcome .slide-logo {
+            mix-blend-mode: normal;
+            opacity: 1;
+        }
+        .pptx-card {
+            width: min(96vw, 1200px);
+            background: #ffffff;
+            border-radius: 28px;
+            padding: clamp(2.5rem, 4vw, 4rem);
+            box-shadow: 0 28px 60px -32px rgba(15, 118, 110, 0.35);
+            border: 1px solid rgba(15, 118, 110, 0.08);
+        }
+        .pptx-primary {
+            width: 100%;
+            border-radius: 22px;
+            border: 1px solid rgba(15, 118, 110, 0.15);
+            box-shadow: 0 18px 38px -26px rgba(15, 118, 110, 0.55);
+        }
+        .pptx-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.6rem;
+            border-radius: 9999px;
+            background: rgba(0, 132, 61, 0.08);
+            color: var(--primary-green);
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .pptx-tiles {
+            margin-top: 2rem;
+            display: grid;
+            gap: 1.2rem;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+        .pptx-tiles img {
+            width: 100%;
+            border-radius: 18px;
+            background: #f8fafc;
+            padding: 0.75rem;
+            box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.12);
+            object-fit: contain;
+        }
+        .slide-compact {
+            padding: clamp(1.1rem, 3.2vh, 2rem) clamp(0.6rem, 1.6vw, 1.4rem);
+        }
+        .slide-compact .pptx-card {
+            width: min(98vw, 1320px);
+            padding: 0;
+            max-height: none;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: clamp(0.7rem, 1.6vh, 1.2rem);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        .slide-compact h2 {
+            margin-top: clamp(0.35rem, 1vh, 0.9rem);
+            font-size: clamp(1.35rem, 1.7vw, 1.9rem);
+        }
+        .slide-compact .pptx-primary {
+            margin-top: 0;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            border-radius: clamp(0.65rem, 1.1vw, 1.4rem);
+            border: none;
+            box-shadow: none;
+            display: block;
+        }
+        .slide-compact .pptx-visual {
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(0.75rem, 1.5vh, 1.2rem);
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: none;
+            background: transparent;
+        }
+        .slide-compact .pptx-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .slide-compact .pptx-visual-title {
+            margin: 0;
+            color: var(--primary-green);
+            font-size: clamp(1.5rem, 2.1vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: center;
+        }
+        .slide-compact .slide-title-banner {
+            margin: 0;
+            position: absolute;
+            top: clamp(1.6rem, 3.2vh, 2.6rem);
+            left: clamp(1.8rem, 3.4vw, 3rem);
+            padding: clamp(0.6rem, 1vw, 1rem) clamp(1.2rem, 2.4vw, 2.6rem);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-green);
+            border-radius: 9999px;
+            font-size: clamp(1.4rem, 2.2vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: 0.015em;
+            line-height: 1.2;
+            box-shadow: 0 20px 40px -26px rgba(15, 118, 110, 0.45);
+            z-index: 5;
+            max-width: min(90vw, 720px);
+        }
+        .slide-nav {
+            position: fixed;
+            bottom: clamp(1.5rem, 3vw, 2.5rem);
+            right: clamp(1.5rem, 3vw, 2.5rem);
+            display: flex;
+            gap: 0.75rem;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+        }
+        .download-btn {
+            position: fixed;
+            top: clamp(1.25rem, 3vw, 2.1rem);
+            right: clamp(1.25rem, 3vw, 2.1rem);
+            z-index: 1100;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.9rem;
+            border-radius: 9999px;
+            background: var(--primary-green);
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            box-shadow: 0 22px 48px -28px rgba(15, 118, 110, 0.7);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .download-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            box-shadow: 0 28px 56px -28px rgba(15, 118, 110, 0.78);
+            background: #06a350;
+        }
+        .download-btn[disabled] {
+            opacity: 0.6;
+            cursor: wait;
+            box-shadow: none;
+        }
+        body.pdf-exporting {
+            overflow: hidden;
+        }
+        body.pdf-exporting .slide-nav {
+            pointer-events: none;
+        }
+        .pdf-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1200;
+            backdrop-filter: blur(6px);
+        }
+        .pdf-overlay.show {
+            display: flex;
+        }
+        .pdf-overlay .pdf-overlay-content {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.6rem;
+            box-shadow: 0 32px 64px -32px rgba(15, 118, 110, 0.55);
+            max-width: 90vw;
+            text-align: center;
+        }
+        .pdf-overlay .pdf-overlay-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.75rem;
+        }
+        .pdf-overlay .pdf-overlay-message {
+            font-size: 1rem;
+            color: #334155;
+        }
+        .slide-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.4rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--primary-green);
+            border: 1px solid rgba(0, 132, 61, 0.18);
+            box-shadow: 0 18px 32px -24px rgba(15, 118, 110, 0.55);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .slide-nav-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px -24px rgba(15, 118, 110, 0.7);
+            background: rgba(255, 255, 255, 0.98);
+        }
+        .slide-nav-btn[disabled] {
+            opacity: 0.35;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        @media (max-width: 640px) {
+            .slide-nav {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+            .slide-nav-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.75rem;
+            }
+            .download-btn {
+                top: 0.8rem;
+                right: 50%;
+                transform: translateX(50%);
+                width: calc(100% - 2.6rem);
+                font-size: 0.78rem;
+                padding: 0.75rem 1.2rem;
+            }
+            .download-btn:hover:not([disabled]) {
+                transform: translateX(50%) translateY(-2px);
+            }
+            .pdf-overlay .pdf-overlay-content {
+                width: calc(100% - 3rem);
+                padding: 1.6rem 1.8rem;
+            }
+            .pdf-overlay .pdf-overlay-title {
+                font-size: 1.2rem;
+            }
+            .pdf-overlay .pdf-overlay-message {
+                font-size: 0.95rem;
+            }
+        }
+        #agenda .pptx-card {
+            width: min(100vw, 1420px);
+            padding: clamp(1.8rem, 2.9vw, 2.6rem);
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(236, 248, 241, 0.9), #ffffff);
+            border: 1px solid rgba(0, 132, 61, 0.08);
+            box-shadow: 0 28px 60px -34px rgba(15, 118, 110, 0.32);
+        }
+        #agenda .pptx-card h2 {
+            text-align: center;
+        }
+        #agenda .agenda-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 1.6rem;
+            border-radius: 9999px;
+            background: rgba(0, 132, 61, 0.08);
+            color: var(--primary-green);
+            letter-spacing: 0.16em;
+            font-size: clamp(0.78rem, 1vw, 0.95rem);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        #agenda .agenda-intro {
+            font-size: clamp(1.05rem, 1.3vw, 1.35rem);
+            color: #2f4858;
+            max-width: 42rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+        #agenda .agenda-points {
+            margin-top: clamp(2rem, 3.8vh, 3rem);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.2rem, 2.6vh, 2rem);
+        }
+        #agenda .agenda-point {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(1rem, 1.8vw, 1.6rem);
+            padding: clamp(1.1rem, 2vw, 1.6rem);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 22px 44px -32px rgba(15, 118, 110, 0.26);
+        }
+        #agenda .agenda-icon {
+            flex-shrink: 0;
+            width: clamp(3.4rem, 6vh, 4rem);
+            height: clamp(3.4rem, 6vh, 4rem);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00843D, #5DBB63);
+            color: #ffffff;
+            box-shadow: 0 18px 32px -22px rgba(0, 132, 61, 0.55);
+        }
+        #agenda .agenda-point:nth-child(2) .agenda-icon {
+            background: linear-gradient(135deg, #0f4c5c, #3aa29f);
+        }
+        #agenda .agenda-point:nth-child(3) .agenda-icon {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+        #agenda .agenda-point h3 {
+            margin: 0;
+            font-size: clamp(1.25rem, 1.6vw, 1.7rem);
+            font-weight: 700;
+            color: #0f172a;
+        }
+        #agenda .agenda-point p {
+            margin-top: 0.3rem;
+            font-size: clamp(1rem, 1.25vw, 1.2rem);
+            color: #334155;
+            line-height: 1.6;
+        }
+        #agenda .agenda-point svg {
+            width: clamp(1.8rem, 2.6vw, 2.1rem);
+            height: clamp(1.8rem, 2.6vw, 2.1rem);
+        }
+        @media (max-width: 768px) {
+            #agenda .agenda-point {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            #agenda .agenda-icon {
+                width: 3rem;
+                height: 3rem;
+            }
+        }
+        #agenda .agenda-table-card {
+            margin-top: clamp(2rem, 3.4vh, 2.8rem);
+            padding: clamp(1.8rem, 2.8vw, 2.8rem);
+            border-radius: 32px;
+            background: linear-gradient(140deg, rgba(236, 248, 241, 0.95), rgba(255, 255, 255, 0.98) 50%, rgba(209, 250, 229, 0.9));
+            box-shadow: 0 32px 72px -36px rgba(15, 118, 110, 0.4);
+            border: 1px solid rgba(0, 132, 61, 0.1);
+        }
+        #agenda .agenda-table-note {
+            font-size: clamp(1.15rem, 1.75vw, 1.45rem);
+            color: #2f4858;
+            max-width: min(72rem, 92%);
+            margin-bottom: clamp(1rem, 2vh, 1.8rem);
+            line-height: 1.45;
+        }
+        .agenda-table-wrapper {
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 132, 61, 0.18);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(4px);
+        }
+        .agenda-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.92);
+        }
+        .agenda-table thead {
+            background: linear-gradient(120deg, rgba(0, 132, 61, 0.96), rgba(45, 184, 91, 0.92));
+        }
+        .agenda-table thead th {
+            padding: clamp(0.9rem, 1.6vw, 1.2rem) clamp(0.85rem, 2vw, 1.55rem);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: clamp(0.82rem, 1vw, 0.95rem);
+            font-weight: 700;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: left;
+        }
+        .agenda-table tbody td {
+            padding: clamp(0.9rem, 1.7vw, 1.4rem) clamp(0.9rem, 2vw, 1.6rem);
+            font-size: clamp(0.95rem, 1.4vw, 1.35rem);
+            line-height: 1.5;
+            color: #102a43;
+            vertical-align: top;
+        }
+        .agenda-table tbody tr:nth-child(odd) {
+            background: rgba(236, 248, 241, 0.7);
+        }
+        .agenda-table tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.98);
+        }
+        .agenda-table tbody tr:hover {
+            background: rgba(187, 247, 208, 0.85);
+            transition: background-color 0.25s ease;
+        }
+        .agenda-table-pillar {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.85rem, 1.4vw, 1.25rem);
+        }
+        .agenda-pillar-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(2.6rem, 3.8vw, 3rem);
+            height: clamp(2.6rem, 3.8vw, 3rem);
+            border-radius: 18px;
+            background: rgba(0, 132, 61, 0.14);
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: clamp(1rem, 1.55vw, 1.35rem);
+            letter-spacing: 0.08em;
+            box-shadow: inset 0 0 0 1px rgba(0, 132, 61, 0.26);
+        }
+        .agenda-pillar-text {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: clamp(1rem, 1.45vw, 1.3rem);
+        }
+        .agenda-focus-text {
+            color: #334155;
+            font-size: clamp(0.95rem, 1.4vw, 1.3rem);
+        }
+        .agenda-outcome-text {
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: clamp(1rem, 1.55vw, 1.4rem);
+        }
+        @media (max-width: 768px) {
+            .agenda-table thead {
+                display: none;
+            }
+            .agenda-table tbody tr {
+                display: block;
+                padding: 1.2rem 1.1rem;
+            }
+            .agenda-table tbody td {
+                display: block;
+                width: 100%;
+                font-size: 1.18rem;
+                padding: 0.85rem 0;
+            }
+            .agenda-table tbody td + td {
+                margin-top: 0.65rem;
+            }
+            .agenda-table tbody td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                color: rgba(15, 118, 110, 0.65);
+                margin-bottom: 0.35rem;
+                font-weight: 700;
+            }
+            .agenda-table-pillar {
+                gap: 0.6rem;
+            }
+            .agenda-pillar-icon {
+                width: 2.4rem;
+                height: 2.4rem;
+            }
+        }
+        #operations .pptx-card {
+            width: min(94vw, 1120px);
+            padding: clamp(2.4rem, 4.2vw, 3.5rem);
+            border-radius: 28px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 132, 61, 0.08);
+            box-shadow: 0 28px 60px -34px rgba(15, 118, 110, 0.28);
+        }
+        #operations .ops-lead {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.8rem, 1.4vw, 1.2rem);
+            margin-bottom: clamp(1.8rem, 3.2vh, 2.6rem);
+        }
+        #operations .ops-lead h2 {
+            margin: 0;
+        }
+        #operations .ops-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            padding: 0.55rem 1.6rem;
+            border-radius: 9999px;
+            background: rgba(15, 76, 92, 0.08);
+            color: #0f4c5c;
+            letter-spacing: 0.16em;
+            font-size: clamp(0.78rem, 1vw, 0.95rem);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        #operations .ops-points {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.2rem, 2.4vh, 1.9rem);
+        }
+        #operations .ops-point {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(1rem, 1.8vw, 1.6rem);
+            padding: clamp(1.2rem, 2.2vw, 1.8rem);
+            border-radius: 24px;
+            background: rgba(236, 248, 241, 0.55);
+            box-shadow: 0 22px 44px -34px rgba(15, 118, 110, 0.25);
+        }
+        #operations .ops-icon {
+            flex-shrink: 0;
+            width: clamp(3.2rem, 5.4vh, 3.8rem);
+            height: clamp(3.2rem, 5.4vh, 3.8rem);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f4c5c, #3aa29f);
+            color: #ffffff;
+            box-shadow: 0 18px 36px -26px rgba(15, 76, 92, 0.45);
+        }
+        #operations .ops-point:nth-child(2) .ops-icon {
+            background: linear-gradient(135deg, #00843d, #5dbb63);
+        }
+        #operations .ops-point:nth-child(3) .ops-icon {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+        }
+        #operations .ops-point h3 {
+            margin: 0;
+            font-size: clamp(1.2rem, 1.5vw, 1.6rem);
+            font-weight: 700;
+            color: #0f172a;
+        }
+        #operations .ops-point p {
+            margin-top: 0.35rem;
+            font-size: clamp(0.98rem, 1.2vw, 1.15rem);
+            color: #334155;
+            line-height: 1.6;
+        }
+        #operations .ops-point svg {
+            width: clamp(1.65rem, 2.3vw, 2rem);
+            height: clamp(1.65rem, 2.3vw, 2rem);
+        }
+        @media (max-width: 768px) {
+            #operations .ops-point {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            #operations .ops-icon {
+                width: 3rem;
+                height: 3rem;
+            }
+        }
+        #quote {
+            padding: clamp(3.8rem, 9.5vh, 6rem) clamp(2.4rem, 4.6vw, 3.8rem);
+        }
+        #quote .quote-card {
+            width: min(98vw, 1500px);
+            background: rgba(255, 255, 255, 0.96);
+            padding: clamp(3.6rem, 5.6vw, 5.4rem);
+            border-radius: 36px;
+            box-shadow: 0 38px 80px -42px rgba(15, 118, 110, 0.42);
+            border-left: 12px solid var(--secondary-green);
+        }
+        #quote blockquote p {
+            text-wrap: balance;
+        }
+        #quote .quote-card blockquote p {
+            font-size: clamp(2.2rem, 4vw, 4.2rem);
+            line-height: 1.22;
+        }
+        #quote cite {
+            font-size: clamp(1.28rem, 1.9vw, 1.75rem);
+        }
+        @media (max-width: 768px) {
+            #quote .quote-card {
+                padding: clamp(2.2rem, 6vw, 3rem);
+                border-radius: 28px;
+            }
+        }
+        #similac1-slide-3 {
+            padding: clamp(1.8rem, 5vh, 2.8rem) clamp(1rem, 2.4vw, 1.8rem);
+        }
+        #similac1-slide-3 .pptx-card {
+            height: 100%;
+            width: min(96vw, 1280px);
+            gap: 0;
+        }
+        #similac1-slide-3 .pptx-visual {
+            flex: 1;
+            height: 100%;
+            display: flex;
+        }
+        #similac1-slide-3 .pptx-primary {
+            height: 100%;
+            object-fit: cover;
+        }
+        #market-review h1 {
+            font-size: clamp(1.5rem, 2.1vw, 2.3rem);
+            line-height: 1.2;
+            margin-top: clamp(0.25rem, 1vh, 0.75rem);
+        }
+        #market-review h2 {
+            font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+            line-height: 1.25;
+        }
+        #market-review.slide {
+            padding: clamp(3rem, 8vh, 4rem) clamp(1.75rem, 4vw, 2.5rem);
+        }
+        #market-review .chart-container {
+            height: clamp(220px, 42vh, 340px) !important;
+        }
+        #market-review #capture {
+            padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
+        }
+        #insights h2,
+        #insights-2 h2 {
+            padding-left: clamp(220px, 22vw, 340px);
+            text-align: left;
+        }
+        #start-welcome {
+            background: var(--primary-green) !important;
+        }
+        #start-welcome h1 {
+            font-size: clamp(3rem, 4.6vw, 5.6rem);
+        }
+        #start-welcome p {
+            font-size: clamp(1.3rem, 2vw, 2.1rem);
+        }
+        #start-welcome span {
+            font-size: clamp(1.2rem, 1.8vw, 2rem);
+        }
+        #future {
+            background: var(--primary-green) !important;
+        }
+        @media (min-width: 1024px) {
+            .slide {
+                padding: 5rem 4rem;
+            }
+        }
+        @media (max-width: 768px) {
+            #insights h2,
+            #insights-2 h2 {
+                padding-left: 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <button id="download-pdf-btn" class="download-btn" type="button" data-html2canvas-ignore="true">Download PDF</button>
+    <div id="pdf-overlay" class="pdf-overlay" data-html2canvas-ignore="true">
+        <div class="pdf-overlay-content">
+            <div class="pdf-overlay-title">Preparing your PDF</div>
+            <p class="pdf-overlay-message">Please wait while we capture each slide…</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- New Welcome Slide -->
+    <section id="start-welcome" class="slide slide--inverted bg-[var(--primary-green)] text-white">
+            <div class="text-center">
+        <h1 class="text-5xl md:text-7xl font-bold mb-4">Welcome</h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-12 font-semibold">
+                    Commercial and Business Development Department
+                    <br>
+                    <span class="text-white">Mom and Baby Category</span>
+                </p>
+                <div class="flex justify-center items-center space-x-12">
+                    <div class="flex flex-col items-center space-y-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-2.236 9.168-5.514C18.358 1.832 18.668 1.5 19 1.5s.642.332.832.486m-1.871 4.354A18.683 18.683 0 0110.634 2c.621 0 1.22.066 1.79.186m-5.84 5.446a18.683 18.683 0 01-2.478 6.554M14 18a4 4 0 100-8M5 8a3 3 0 100-6" /></svg>
+                        <span class="font-semibold">Partnership</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                        <span class="font-semibold">Growth</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 22.5l-.648-1.938a2.25 2.25 0 01-1.423-1.423L12.25 18l1.938-.648a2.25 2.25 0 011.423-1.423L17.75 14l.648 1.938a2.25 2.25 0 011.423 1.423L21.75 18l-1.938.648a2.25 2.25 0 01-1.423 1.423z" /></svg>
+                        <span class="font-semibold">Innovation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quote Slide -->
+        <section id="quote" class="slide bg-gray-50">
+            <div class="quote-card">
+                <blockquote class="relative text-left">
+                    <p class="text-3xl md:text-4xl font-bold italic text-[var(--primary-green)] leading-snug">
+                        "It is possible to fail in many ways, while to succeed is possible only in one way."
+                    </p>
+                </blockquote>
+                <cite class="block text-right mt-6 text-xl text-[var(--secondary-green)]">—Aristotle, Greek philosopher</cite>
+            </div>
+        </section>
+
+        <!-- Our Way to Success Slide -->
+    <section id="success-way" class="slide">
+            <div class="text-center max-w-6xl w-full">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Our Way to Success</h2>
+        <p class="slide-subtitle text-xl mb-12">Is to create superior market value for our Customers, our Collaborators, and our Company.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                    <!-- Customer Value -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-[var(--secondary-green)]">
+                        <div class="flex items-center mb-3">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[var(--primary-green)]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                            <h3 class="font-bold text-xl ml-3">For Our Customers</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-600">
+                            <li><strong class="text-gray-800">Functional Value:</strong> We provide reliable access to safe, scientifically-proven formulas and expert advice to ensure infant health.</li>
+                            <li><strong class="text-gray-800">Psychological Value:</strong> We offer peace of mind, empowering parents with the trust and confidence that they are making the best nutritional choices for their child.</li>
+                            <li><strong class="text-gray-800">Monetary Value:</strong> We deliver tangible savings through competitive pricing, loyalty programs, and attractive promotions, making premium nutrition affordable.</li>
+                        </ul>
+                    </div>
+                    <!-- Collaborator Value -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-[var(--secondary-green)]">
+                         <div class="flex items-center mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[var(--primary-green)]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.952a4.5 4.5 0 014.5 0m4.5 0a4.5 4.5 0 014.5 0m-13.5 0a4.5 4.5 0 014.5 0m-4.5 0a4.5 4.5 0 01-2.254-1.071 3 3 0 01-1.126-2.952A4.5 4.5 0 016.75 6.75a4.5 4.5 0 014.5 0m-4.5 0a4.5 4.5 0 014.5 0m-4.5 0a4.5 4.5 0 012.25-1.071 3 3 0 011.126-2.952A4.5 4.5 0 016.75 2.25a4.5 4.5 0 014.5 0m0 0a4.5 4.5 0 014.5 0" /></svg>
+                            <h3 class="font-bold text-xl ml-3">For Our Collaborators</h3>
+                        </div>
+                        <p class="text-gray-600">We offer a premium, trusted retail environment that elevates your brand. Partnering with us means strategic alignment, increased visibility, and access to a loyal, high-value customer base.</p>
+                    </div>
+                    <!-- Company Value -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-[var(--secondary-green)]">
+                        <div class="flex items-center mb-3">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[var(--primary-green)]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>
+                             <h3 class="font-bold text-xl ml-3">For Our Company</h3>
+                        </div>
+                        <p class="text-gray-600">This three-way value creation drives sustainable growth, enhances our category leadership, and solidifies our reputation, allowing us to achieve our shared business ambitions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agenda Slide -->
+        <section id="agenda" class="slide bg-gray-50">
+            <div class="pptx-card">
+                <div class="agenda-lead text-center space-y-5">
+                    <h2 class="text-3xl md:text-4xl font-bold gradient-text">2026 Strategic Partnership Growth Plan</h2>
+                    <span class="agenda-tag">Meeting Priorities</span>
+                </div>
+                <div class="agenda-table-card">
+                    <p class="agenda-table-note">Aligning our 2026 roadmap around shared pillars ensures every initiative translates directly into stronger shopper value and sustained category growth.</p>
+                    <div class="agenda-table-wrapper">
+                        <table class="agenda-table">
+                            <thead>
+                                <tr>
+                                    <th>Strategic Pillar</th>
+                                    <th>Focus Area</th>
+                                    <th>Supplier Collaboration Outcome</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Strategic Pillar">
+                                        <div class="agenda-table-pillar">
+                                            <span class="agenda-pillar-icon">01</span>
+                                            <span class="agenda-pillar-text">Joint Business Planning</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Focus Area" class="agenda-focus-text">Data, KPIs, Growth Alignment</td>
+                                    <td data-label="Supplier Collaboration Outcome" class="agenda-outcome-text">Shared success in category performance</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Strategic Pillar">
+                                        <div class="agenda-table-pillar">
+                                            <span class="agenda-pillar-icon">02</span>
+                                            <span class="agenda-pillar-text">Innovation &amp; Activation</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Focus Area" class="agenda-focus-text">Shopper Campaigns &amp; Differentiation</td>
+                                    <td data-label="Supplier Collaboration Outcome" class="agenda-outcome-text">Higher engagement &amp; loyalty</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Strategic Pillar">
+                                        <div class="agenda-table-pillar">
+                                            <span class="agenda-pillar-icon">03</span>
+                                            <span class="agenda-pillar-text">Operational Excellence</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Focus Area" class="agenda-focus-text">Supply Chain &amp; Logistics</td>
+                                    <td data-label="Supplier Collaboration Outcome" class="agenda-outcome-text">Efficiency &amp; reliability</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Strategic Pillar">
+                                        <div class="agenda-table-pillar">
+                                            <span class="agenda-pillar-icon">04</span>
+                                            <span class="agenda-pillar-text">Profitability &amp; Value Growth</span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Focus Area" class="agenda-focus-text">Margin Optimization &amp; High-ROI Activations</td>
+                                    <td data-label="Supplier Collaboration Outcome" class="agenda-outcome-text">Stronger category profitability and sustainable ROI</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partnership Vision Slide -->
+        <section id="vision" class="slide">
+            <div class="text-center max-w-5xl w-full">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Our Partnership Vision</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-[var(--secondary-green)]">
+                        <h3 class="font-bold text-xl mb-3 text-[var(--primary-green)] flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639l4.43-4.43a1.012 1.012 0 011.433 0l4.43 4.43a1.012 1.012 0 010 .639l-4.43 4.43a1.012 1.012 0 01-1.433 0l-4.43-4.43z" /></svg>
+                            Our Vision
+                        </h3>
+                        <p class="text-gray-700">To be the most trusted partner for every family's journey, empowering parents with the highest quality products and compassionate support.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-[var(--secondary-green)]">
+                        <h3 class="font-bold text-xl mb-3 text-[var(--primary-green)] flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" /></svg>
+                            Our Mission
+                        </h3>
+                        <p class="text-gray-700">To deliver safe, affordable, and scientifically advanced nutrition by partnering with trusted, committed, and innovative suppliers.</p>
+                    </div>
+                </div>
+                 <div class="mt-8 bg-white p-6 rounded-lg shadow-sm border-l-4 border-[var(--secondary-green)] text-left max-w-3xl mx-auto">
+                     <h3 class="font-bold text-xl mb-3 text-[var(--primary-green)] flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        Our Shared Goal
+                    </h3>
+                    <p class="text-gray-700">To build a powerful, mutually beneficial collaboration that strengthens brand presence and elevates shopper engagement across the Kingdom.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category & Shopper Insights Slide 1 -->
+        <section id="insights" class="slide bg-white">
+            <div class="text-center max-w-6xl w-full">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Category & Shopper Insights (1/2)</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- The Modern Saudi Mother -->
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg text-left">
+                        <div class="flex items-center mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="section-icon text-[var(--secondary-green)]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                            <h3 class="text-2xl font-semibold ml-4">The Modern Saudi Mother</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-600">
+                            <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">New Moms:</strong> Heavily rely on pediatricians' advice.</span></li>
+                            <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Experienced Moms:</strong> Brand loyalty is influenced by prior positive experiences. Will switch brands due to infant intolerance (gas, colic).</span></li>
+                        </ul>
+                    </div>
+                    <!-- Breastfeeding Barriers & Formula Triggers -->
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg text-left">
+                        <div class="flex items-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="section-icon text-[var(--secondary-green)]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1.5-1.5m1.5 1.5l1.5-1.5m-7.5 0l3.75-3.75m-3.75 3.75L6.75 12" /></svg>
+                            <h3 class="text-2xl font-semibold ml-4">Breastfeeding Barriers & Formula Triggers</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-600">
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Primary Barrier:</strong> Return to work is the biggest challenge, coupled with unsupportive work environments.</span></li>
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Key Trigger:</strong> Perception of insufficient milk supply often leads to the introduction of formula.</span></li>
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Consumer Trend:</strong> High initial breastfeeding rates, but formula is commonly introduced within the first 6 months for convenience and supplementation.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category & Shopper Insights Slide 2 -->
+        <section id="insights-2" class="slide bg-white">
+            <div class="text-center max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Category & Shopper Insights (2/2)</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg text-left">
+                        <div class="flex items-center mb-4">
+                           <svg class="section-icon text-[var(--secondary-green)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <h3 class="text-2xl font-semibold ml-4">Key Shopper Trends</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-600">
+                            <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Informed & Digital Savvy:</strong> Saudi parents are highly connected, using online resources to research products, compare benefits, and seek peer reviews before purchasing.</span></li>
+                            <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">A Trusted & Reputable Brand:</strong> Shoppers seek the assurance that comes from a well-known brand backed by scientific evidence and high-quality ingredients.</span></li>
+                            <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Desire for Convenience:</strong> A seamless omnichannel experience, from online ordering to in-store pickup, is highly valued.</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg text-left">
+                        <div class="flex items-center mb-4">
+                            <svg class="section-icon text-[var(--secondary-green)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 006 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+                            <h3 class="text-2xl font-semibold ml-4">Opportunities to Expand Reach</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-600">
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">In-Store Education:</strong> Utilize our pharmacy space for interactive displays and 'ask the expert' sessions to build brand authority and trust.</span></li>
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Targeted Digital Content:</strong> Co-create valuable online content (articles, videos) that addresses parents' key concerns, positioning our brands as the solution.</span></li>
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Loyalty Integration:</strong> Develop exclusive offers and rewards for Al Habib loyalty members to drive repeat purchases both in-store and online.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotional Collaboration Slide -->
+        <section id="promo" class="slide">
+            <div class="text-center max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Promotional Collaboration</h2>
+                <p class="slide-subtitle text-xl md:text-2xl mb-12">Building excitement and driving sales together.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="border-t-4 border-[var(--secondary-green)] bg-white p-6 rounded-lg shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-4 text-[var(--primary-green)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        <h4 class="font-semibold text-xl mb-2">Annual Promotional Calendar</h4>
+                        <p class="text-gray-600">Co-develop a 12-month calendar covering key seasons (Ramadan, Back to School, Winter Health) and monthly thematic promotions.</p>
+                    </div>
+                    <div class="border-t-4 border-[var(--secondary-green)] bg-white p-6 rounded-lg shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-4 text-[var(--primary-green)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        <h4 class="font-semibold text-xl mb-2">Supplier-Led Initiatives</h4>
+                                        <p class="text-gray-600">Leverage your brand's strengths through targeted discounts, innovative bundles, and engaging in-store and online activities.</p>
+                    </div>
+                    <div class="border-t-4 border-[var(--secondary-green)] bg-white p-6 rounded-lg shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-4 text-[var(--primary-green)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+                        <h4 class="font-semibold text-xl mb-2">Exclusive Packs & SKUs</h4>
+                        <p class="text-gray-600">Create unique, high-value packs and promotional SKUs exclusively for Al Habib Pharmacy to drive shopper traffic and loyalty.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketing, Visibility & Growth Slide -->
+        <section id="marketing" class="slide bg-white">
+            <div class="text-center max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Marketing, Visibility & Growth</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg text-left">
+                        <h3 class="font-semibold text-2xl mb-4 text-[var(--primary-green)]">Driving Awareness</h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex"><strong class="w-48">E-commerce Banners:</strong> Top-of-page visibility on our online platform and category page.</li>
+                            <li class="flex"><strong class="w-48">Digital Flyers:</strong> Brand visibility in our Digital flyers.</li>
+                            <li class="flex"><strong class="w-48">In-Store Branding:</strong> Premium placement on end caps, dedicated stands, and high-visibility shelf talkers/posters.</li>
+                            <li class="flex"><strong class="w-48">Joint Events:</strong> Co-branded health awareness initiatives, workshops for new parents, and community outreach.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg text-left">
+                        <h3 class="font-semibold text-2xl mb-4 text-[var(--primary-green)]">Driving Results</h3>
+                         <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-[var(--secondary-green)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg> Higher Shopper Traffic</li>
+                            <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-[var(--secondary-green)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg> Significant Sales Uplift</li>
+                            <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-[var(--secondary-green)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01M12 12v.01M12 12V11m0 1v.01M12 16v.01M12 16V15m0 1v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Enhancing Your Brand Image</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Innovation & Engagement Slide -->
+        <section id="innovation" class="slide">
+            <div class="text-center max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12">Innovation & Engagement</h2>
+                 <div class="grid md:grid-cols-2 gap-10">
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-left">
+                        <div class="flex items-center mb-4">
+                           <svg class="section-icon text-[var(--primary-green)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.62a8.986 8.986 0 013.362-3.877A9.863 9.863 0 0115.362 5.214z" /></svg>
+                            <h3 class="text-2xl font-semibold ml-4">Engaging Activations</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-600">
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">In-Store Activities:</strong> which strengthens the emotional bond of your brand.</span></li>
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Shopper Education:</strong> Develop simple, powerful educational materials (QR codes to videos, leaflets) to help parents make confident choices.</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-left">
+                        <div class="flex items-center mb-4">
+                            <svg class="section-icon text-[var(--primary-green)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9a9 9 0 110-18h9a9 9 0 010 18z" /></svg>
+                            <h3 class="text-2xl font-semibold ml-4">Exclusive Concepts</h3>
+                        </div>
+                        <ul class="space-y-4 text-gray-600">
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">First-to-Market Launches:</strong> Position Al Habib Pharmacy as the premier destination for your latest innovations with exclusive launch periods.</span></li>
+                           <li class="flex items-start"><span class="text-[var(--primary-green)] font-bold text-2xl mr-3 mt-[-4px]">&#8226;</span><span><strong class="text-gray-700">Creative Bundle Concepts:</strong> Go beyond simple packs. Let's create thematic bundles like “Tummy Comfort Bundle”, “Good Night, Baby” Bundle, “Baby’s First Birthday Growth Pack”.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Operational Coordination Slide -->
+        <section id="operations" class="slide bg-white">
+            <div class="pptx-card">
+                <div class="ops-lead">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Operational Coordination</h2>
+                    <span class="ops-tag">Execution Priorities</span>
+                </div>
+                <ul class="ops-points">
+                    <li class="ops-point">
+                        <div class="ops-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125V14.25m-17.25 4.5v-1.875a.375.375 0 01.375-.375h16.5a.375.375 0 01.375.375v1.875m-17.25 4.5h16.5m-16.5 0a1.125 1.125 0 001.125 1.125h14.25a1.125 1.125 0 001.125-1.125M5.25 10.875a.375.375 0 01.375-.375h12.75a.375.375 0 01.375.375v2.25a.375.375 0 01-.375.375H5.625a.375.375 0 01-.375-.375v-2.25z" /></svg>
+                        </div>
+                        <div>
+                            <h3>Improve Fill Rate & OTIF</h3>
+                            <p>Synchronize replenishment calendars and logistics touchpoints so Fill Rate and On-Time, In-Full performance keep every shelf ready for shoppers.</p>
+                        </div>
+                    </li>
+                    <li class="ops-point">
+                        <div class="ops-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <div>
+                            <h3>Protect Stock Availability</h3>
+                            <p>Use joint demand planning, proactive safety-stock triggers, and weekly pulse checks to prevent gaps and maximize conversion.</p>
+                        </div>
+                    </li>
+                    <li class="ops-point">
+                        <div class="ops-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" /></svg>
+                        </div>
+                        <div>
+                            <h3>Share Fast, Actionable Insights</h3>
+                            <p>Share insights about supply capacity, product shortages, market trends, and upcoming price changes.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Future & Closing Slide -->
+        <section id="future" class="slide slide--inverted bg-[var(--primary-green)]">
+            <div class="text-center max-w-4xl text-white">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 mx-auto mb-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Shared Future</h2>
+                <p class="text-3xl md:text-4xl font-semibold text-white mb-8 leading-relaxed">
+                    Let's unite Al Habib's trusted legacy with your brand's excellence. Together, we can deliver unparalleled care to families across the Kingdom and achieve our shared ambitions.
+                </p>
+                <button id="next-chapter-btn" class="mt-12 bg-white text-[var(--primary-green)] font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition transform hover:scale-105">
+                    Let's Begin the Next Chapter
+                </button>
+            </div>
+        </section>
+
+        <section id="similac1-slide-1" class="slide slide-compact bg-white">
+            <div class="pptx-card">
+                <div class="pptx-badge sr-only">Slide 1</div>
+                <div class="pptx-visual">
+                    <h2 class="pptx-visual-title">Similac Performance Overview</h2>
+                    <img src="Picture1.png" alt="Updated Similac performance visual" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+        <section id="similac1-slide-2" class="slide slide-compact bg-white">
+            <div class="pptx-card">
+                <div class="pptx-badge sr-only">Slide 2</div>
+                <div class="pptx-visual">
+                    <h2 class="pptx-visual-title">Top Performers SKUs</h2>
+                    <img src="similac1_assets/slide02_img3.png" alt="Similac deck slide 2 primary chart" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+        <section id="similac1-slide-3" class="slide slide-compact bg-white">
+            <div class="pptx-card">
+                <div class="pptx-badge sr-only">Slide 3</div>
+                <div class="pptx-visual">
+                    <h2 class="pptx-visual-title">Yearly Performance Summary</h2>
+                    <img src="similac1_assets/slide03_img6.png" alt="Similac deck slide 3 primary scorecard" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+        <section id="similac1-slide-4" class="slide slide-compact bg-white">
+            <div class="pptx-card">
+                <div class="pptx-badge sr-only">Slide 4</div>
+                <div class="pptx-visual">
+                    <h2 class="pptx-visual-title">Pediasure Performance Overview</h2>
+                    <img src="similac1_assets/slide04_img3.png" alt="Pediasure performance overview visual" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+        <section id="similac1-slide-5" class="slide slide-compact bg-white">
+            <div class="pptx-card">
+                <div class="pptx-badge sr-only">Slide 5</div>
+                <div class="pptx-visual">
+                    <h2 class="pptx-visual-title">Top Performers SKUs</h2>
+                    <img src="similac1_assets/slide05_img3.png" alt="Top performers SKUs visual" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+        <section id="pediasure-slide-6" class="slide slide-compact bg-white">
+            <div class="pptx-card">
+                <div class="pptx-badge sr-only">Slide 6</div>
+                <div class="pptx-visual">
+                    <h2 class="pptx-visual-title">Yearly Performance Summary</h2>
+                    <img src="pediasure1.png" alt="Pediasure yearly performance summary" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="slide-nav" class="slide-nav" data-html2canvas-ignore="true">
+        <button id="slide-nav-prev" class="slide-nav-btn" type="button" aria-label="Go to previous slide">Previous</button>
+        <button id="slide-nav-next" class="slide-nav-btn" type="button" aria-label="Go to next slide">Next</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slideElements = Array.from(document.querySelectorAll('.slide'));
+            slideElements.forEach(slide => {
+                const isCompact = slide.classList.contains('slide-compact');
+
+                if (isCompact) {
+                    const title = slide.querySelector('.pptx-visual-title');
+                    if (title) {
+                        if (!slide.querySelector('.slide-title-banner')) {
+                            const banner = title.cloneNode(true);
+                            banner.classList.add('slide-title-banner');
+                            banner.setAttribute('aria-hidden', 'true');
+                            slide.appendChild(banner);
+                        }
+                        title.classList.add('sr-only');
+                    }
+                    return;
+                }
+
+                if (!slide.querySelector('.slide-logo')) {
+                    const logo = document.createElement('img');
+                    logo.src = 'logo alhabib.png';
+                    logo.alt = 'Al Habib Pharmacy logo';
+                    logo.className = 'slide-logo';
+                    slide.appendChild(logo);
+                }
+            });
+
+            document.querySelectorAll('.slide [class*="max-w-"]').forEach(element => {
+                element.style.maxWidth = 'min(96vw, 1400px)';
+            });
+
+            const hasChart = typeof window.Chart !== 'undefined';
+            if (hasChart && typeof window.ChartDataLabels !== 'undefined') {
+                window.Chart.register(window.ChartDataLabels);
+            }
+
+            if (hasChart) {
+                const growthCanvas = document.getElementById('marketGrowthChart');
+                if (growthCanvas) {
+                    const growthCtx = growthCanvas.getContext('2d');
+                    new window.Chart(growthCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['2024 (Actual)', '2030 (Forecast)'],
+                            datasets: [{
+                                label: 'Market Value in Billion USD',
+                                data: [0.89, 1.3],
+                                backgroundColor: ['rgba(93, 187, 99, 0.7)', 'rgba(0, 132, 61, 0.8)'],
+                                borderColor: ['rgba(0, 132, 61, 1)', 'rgba(0, 132, 61, 1)'],
+                                borderWidth: 1.5,
+                                borderRadius: 8,
+                                barPercentage: 0.6,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: { display: true, text: 'Market Value (USD Billions)', font: { size: 14 } }
+                                },
+                                x: {
+                                    grid: { display: false }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: { enabled: false },
+                                datalabels: {
+                                    anchor: 'end',
+                                    align: 'top',
+                                    offset: 8,
+                                    color: '#1F2937',
+                                    font: { size: 16, weight: 'bold' },
+                                    formatter: (value) => `$${value}B`
+                                }
+                            }
+                        }
+                    });
+                }
+
+                const distributionCanvas = document.getElementById('distributionChart');
+                if (distributionCanvas) {
+                    const distributionCtx = distributionCanvas.getContext('2d');
+                    new window.Chart(distributionCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Supermarkets/Hypermarkets', 'Pharmacies', 'Online Retail', 'Others'],
+                            datasets: [{
+                                label: 'Distribution Channel Share',
+                                data: [50, 20, 25, 5],
+                                backgroundColor: [
+                                    'rgba(0, 132, 61, 0.8)',
+                                    'rgba(93, 187, 99, 0.8)',
+                                    'rgba(249, 115, 22, 0.8)',
+                                    'rgba(107, 114, 128, 0.8)'
+                                ],
+                                borderColor: '#ffffff',
+                                borderWidth: 2,
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'bottom' },
+                                datalabels: {
+                                    color: 'white',
+                                    font: { weight: 'bold', size: 14 },
+                                    formatter: (value) => `${value}%`
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            const slideNavContainer = document.getElementById('slide-nav');
+            const slideNavPrev = document.getElementById('slide-nav-prev');
+            const slideNavNext = document.getElementById('slide-nav-next');
+
+            let activeSlideIndex = 0;
+            let slideOffsets = [];
+
+            const updateNavButtons = () => {
+                if (!slideNavContainer) return;
+                if (slideNavPrev) {
+                    slideNavPrev.disabled = activeSlideIndex <= 0;
+                }
+                if (slideNavNext) {
+                    slideNavNext.disabled = activeSlideIndex >= slideElements.length - 1;
+                }
+            };
+
+            const scrollRoot = document.scrollingElement || document.documentElement || document.body;
+
+            const updateSlideOffsets = () => {
+                slideOffsets = slideElements.map(slide => slide.offsetTop);
+            };
+
+            const recalcActiveSlide = () => {
+                if (!slideOffsets.length) return;
+                const scrollPos = window.scrollY + window.innerHeight / 2;
+                let idx = 0;
+                for (let i = 0; i < slideOffsets.length; i++) {
+                    if (scrollPos >= slideOffsets[i]) {
+                        idx = i;
+                    } else {
+                        break;
+                    }
+                }
+                activeSlideIndex = idx;
+                updateNavButtons();
+            };
+
+            const scrollToSlide = (index) => {
+                if (!slideElements.length) return;
+                const clampedIndex = Math.max(0, Math.min(slideElements.length - 1, index));
+                const targetOffset = slideOffsets[clampedIndex] ?? slideElements[clampedIndex]?.offsetTop;
+                if (typeof targetOffset !== 'number') return;
+                activeSlideIndex = clampedIndex;
+                scrollRoot.scrollTo({ top: targetOffset, behavior: 'smooth' });
+                updateNavButtons();
+                window.setTimeout(recalcActiveSlide, 500);
+            };
+
+            if (slideNavContainer) {
+                if (slideElements.length <= 1) {
+                    slideNavContainer.style.display = 'none';
+                } else {
+                    if (slideNavPrev) {
+                        slideNavPrev.addEventListener('click', () => {
+                            scrollToSlide(activeSlideIndex - 1);
+                        });
+                    }
+
+                    if (slideNavNext) {
+                        slideNavNext.addEventListener('click', () => {
+                            scrollToSlide(activeSlideIndex + 1);
+                        });
+                    }
+                    updateSlideOffsets();
+                    updateNavButtons();
+                    recalcActiveSlide();
+                    window.addEventListener('scroll', recalcActiveSlide, { passive: true });
+                    window.addEventListener('resize', () => {
+                        updateSlideOffsets();
+                        recalcActiveSlide();
+                    });
+                }
+            }
+
+            const nextChapterBtn = document.getElementById('next-chapter-btn');
+            if (nextChapterBtn) {
+                nextChapterBtn.addEventListener('click', () => {
+                    const target = document.getElementById('similac1-slide-1');
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        const futureSection = document.getElementById('future');
+                        const fallback = futureSection?.nextElementSibling;
+                        fallback?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+
+            const downloadBtn = document.getElementById('download-pdf-btn');
+            const pdfOverlay = document.getElementById('pdf-overlay');
+            const pdfOverlayMessage = pdfOverlay?.querySelector('.pdf-overlay-message');
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', async () => {
+                    if (!window.jspdf || !window.jspdf.jsPDF) {
+                        alert('PDF export library failed to load. Please check your connection and try again.');
+                        return;
+                    }
+
+                    if (typeof html2canvas !== 'function') {
+                        alert('Slide capture library is unavailable. Please refresh the page and try again.');
+                        return;
+                    }
+
+                    const slidesToExport = Array.from(document.querySelectorAll('.slide'));
+                    if (!slidesToExport.length) {
+                        alert('No slides found to export.');
+                        return;
+                    }
+
+                    const originalLabel = downloadBtn.textContent;
+                    downloadBtn.disabled = true;
+                    downloadBtn.textContent = 'Preparing PDF...';
+                    document.body.classList.add('pdf-exporting');
+                    if (pdfOverlay) {
+                        pdfOverlay.classList.add('show');
+                        if (pdfOverlayMessage) {
+                            pdfOverlayMessage.textContent = `Capturing slide 1 of ${slidesToExport.length}…`;
+                        }
+                    }
+
+                    await new Promise(resolve => setTimeout(resolve, 150));
+
+                    try {
+                        const { jsPDF } = window.jspdf;
+                        const getOrientation = (rect) => rect.width >= rect.height ? 'landscape' : 'portrait';
+                        const firstRect = slidesToExport[0].getBoundingClientRect();
+                        const firstPageWidth = Math.max(1, Math.round(firstRect.width));
+                        const firstPageHeight = Math.max(1, Math.round(firstRect.height));
+                        const pdf = new jsPDF({
+                            orientation: getOrientation(firstRect),
+                            unit: 'px',
+                            format: [firstPageWidth, firstPageHeight]
+                        });
+
+                        for (let i = 0; i < slidesToExport.length; i++) {
+                            const slide = slidesToExport[i];
+                            if (pdfOverlayMessage) {
+                                pdfOverlayMessage.textContent = `Capturing slide ${i + 1} of ${slidesToExport.length}…`;
+                            }
+                            const slideRect = slide.getBoundingClientRect();
+                            const pageWidth = Math.max(1, Math.round(slideRect.width));
+                            const pageHeight = Math.max(1, Math.round(slideRect.height));
+                            if (i > 0) {
+                                pdf.addPage([pageWidth, pageHeight], getOrientation(slideRect));
+                            }
+                            const canvas = await html2canvas(slide, {
+                                scale: 2,
+                                useCORS: true,
+                                allowTaint: true,
+                                backgroundColor: window.getComputedStyle(slide).backgroundColor
+                            });
+
+                            const imgData = canvas.toDataURL('image/png');
+                            const ratio = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
+                            const imgWidth = canvas.width * ratio;
+                            const imgHeight = canvas.height * ratio;
+                            const offsetX = (pageWidth - imgWidth) / 2;
+                            const offsetY = (pageHeight - imgHeight) / 2;
+                            pdf.setPage(i + 1);
+                            pdf.addImage(imgData, 'PNG', offsetX, offsetY, imgWidth, imgHeight);
+                        }
+
+                        if (pdfOverlayMessage) {
+                            pdfOverlayMessage.textContent = 'Finalizing your PDF…';
+                        }
+                        await new Promise(resolve => setTimeout(resolve, 120));
+                        pdf.save('Al-Habib_Partnership_Presentation.pdf');
+                        if (pdfOverlayMessage) {
+                            pdfOverlayMessage.textContent = 'PDF ready! Check your downloads if it doesn’t open automatically.';
+                        }
+                    } catch (error) {
+                        console.error('PDF export failed:', error);
+                        alert('Sorry, something went wrong while preparing the PDF. Please try again.');
+                    } finally {
+                        document.body.classList.remove('pdf-exporting');
+                        downloadBtn.disabled = false;
+                        downloadBtn.textContent = originalLabel;
+                        if (pdfOverlay) {
+                            setTimeout(() => {
+                                pdfOverlay.classList.remove('show');
+                                if (pdfOverlayMessage) {
+                                    pdfOverlayMessage.textContent = 'Please wait while we capture each slide…';
+                                }
+                            }, 800);
+                        }
+                    }
+                });
+            }
+            
+        });
+    </script>
+</body>
+</html>
+
+
