@@ -1,15 +1,24 @@
 import os
+import sys
+import re
+from pathlib import Path
 from pptx import Presentation
 from PIL import Image
 import io
 
-def extract_slides_from_pptx(pptx_path, output_dir):
+def build_filename(prefix: str, slide_index: int, image_index: int, suffix: str = "png") -> str:
+    safe_prefix = re.sub(r"[^a-zA-Z0-9_-]", "_", prefix.strip()) or "slide"
+    return f"{safe_prefix}_slide{slide_index}_img{image_index}.{suffix}"
+
+
+def extract_slides_from_pptx(pptx_path, output_dir, prefix=None):
     """
     Extract slides from PowerPoint file as images
     """
     try:
         # Load the presentation
         prs = Presentation(pptx_path)
+        base_prefix = prefix or Path(pptx_path).stem
         
         print(f"Found {len(prs.slides)} slides in {pptx_path}")
         
@@ -40,7 +49,7 @@ def extract_slides_from_pptx(pptx_path, output_dir):
                         image_bytes = image.blob
                         
                         # Save the image
-                        filename = f"nan_slide{i}_img{image_count + 1}.png"
+                        filename = build_filename(base_prefix, i, image_count + 1)
                         filepath = os.path.join(output_dir, filename)
                         
                         # Convert to PIL Image and save as PNG
@@ -59,7 +68,7 @@ def extract_slides_from_pptx(pptx_path, output_dir):
                 print(f"  No images found in slide {i}")
                 if text_content:
                     # Create a simple text image for slides without pictures
-                    filename = f"nan_slide{i}_text.txt"
+                    filename = f"{build_filename(base_prefix, i, 0, suffix='txt')}"
                     filepath = os.path.join(output_dir, filename)
                     with open(filepath, 'w', encoding='utf-8') as f:
                         f.write(f"Slide {i} Content:\n\n")
@@ -69,20 +78,22 @@ def extract_slides_from_pptx(pptx_path, output_dir):
             print(slide_info)
         
         return extracted_files
-        
+
     except Exception as e:
         print(f"Error processing PowerPoint file: {e}")
         return []
 
 if __name__ == "__main__":
-    pptx_file = "Nan.pptx"
-    output_directory = "."  # Current directory
-    
+    args = sys.argv[1:]
+    pptx_file = args[0] if args else "Nan.pptx"
+    output_directory = args[1] if len(args) > 1 else "."
+    prefix = args[2] if len(args) > 2 else None
+
     if os.path.exists(pptx_file):
         print(f"Extracting slides from {pptx_file}...")
-        extracted = extract_slides_from_pptx(pptx_file, output_directory)
+        extracted = extract_slides_from_pptx(pptx_file, output_directory, prefix)
         print(f"\nExtraction complete! Found {len(extracted)} image files.")
-        
+
         if extracted:
             print("\nExtracted files:")
             for file in extracted:
