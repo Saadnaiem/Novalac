@@ -11,6 +11,10 @@
     <!-- html2canvas for downloading the chart as an image -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preload" as="image" href="kabrita_slide1_img1.png">
+    <link rel="preload" as="image" href="kabrita_slide2_img1.png">
+    <link rel="preload" as="image" href="kabrita_slide3_img1.png">
+    <link rel="preload" as="image" href="kabrita_slide4_img1.png">
     <style>
         :root {
             --primary-green: #00843D;
@@ -170,6 +174,21 @@
             padding: 0.75rem;
             box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.12);
             object-fit: contain;
+        }
+        .image-fallback {
+            border-radius: 28px;
+            border: 2px dashed var(--primary-green);
+            padding: clamp(2rem, 3.2vw, 3rem);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--primary-green);
+            font-size: clamp(1.5rem, 2vw, 2.2rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: clamp(16rem, 36vh, 24rem);
+            box-shadow: inset 0 0 0 1px rgba(0, 132, 61, 0.12);
         }
         .slide-compact {
             padding: clamp(1.1rem, 3.2vh, 2rem) clamp(0.6rem, 1.6vw, 1.4rem);
@@ -404,8 +423,8 @@
             }
         }
         #agenda .pptx-card {
-            width: min(100vw, 1420px);
-            padding: clamp(1.8rem, 2.9vw, 2.6rem);
+            width: min(92vw, 1180px);
+            padding: clamp(1.4rem, 2.4vw, 2.2rem);
             border-radius: 28px;
             background: linear-gradient(145deg, rgba(236, 248, 241, 0.9), #ffffff);
             border: 1px solid rgba(0, 132, 61, 0.08);
@@ -494,8 +513,8 @@
             }
         }
         #agenda .agenda-table-card {
-            margin-top: clamp(2rem, 3.4vh, 2.8rem);
-            padding: clamp(1.8rem, 2.8vw, 2.8rem);
+            margin-top: clamp(1.6rem, 3vh, 2.4rem);
+            padding: clamp(1.4rem, 2.3vw, 2.2rem);
             border-radius: 32px;
             background: linear-gradient(140deg, rgba(236, 248, 241, 0.95), rgba(255, 255, 255, 0.98) 50%, rgba(209, 250, 229, 0.9));
             box-shadow: 0 32px 72px -36px rgba(15, 118, 110, 0.4);
@@ -749,6 +768,13 @@
             border-radius: 28px;
             box-shadow: 0 24px 60px -38px rgba(15, 118, 110, 0.35);
             border-left: 8px solid var(--secondary-green);
+            margin-top: clamp(2.6rem, 5vh, 3.6rem);
+        }
+        #supplier-values .slide-logo {
+            top: clamp(2.2rem, 4vh, 3.6rem);
+            left: clamp(1.4rem, 3vw, 2.4rem);
+            right: auto;
+            width: clamp(150px, 16vw, 220px);
         }
         #supplier-values .values-header h1 {
             color: var(--primary-green);
@@ -800,6 +826,7 @@
             #supplier-values .values-card {
                 padding: clamp(1.8rem, 5.4vw, 2.6rem);
                 border-radius: 24px;
+                margin-top: clamp(4rem, 12vh, 5.2rem);
             }
             #supplier-values .values-item {
                 flex-direction: column;
@@ -808,6 +835,12 @@
             #supplier-values .values-icon {
                 width: 2.8rem;
                 height: 2.8rem;
+            }
+            #supplier-values .slide-logo {
+                left: clamp(1rem, 5vw, 1.6rem);
+                right: auto;
+                transform: none;
+                top: clamp(1.4rem, 6vw, 2rem);
             }
         }
         #similac1-slide-3 {
@@ -1027,7 +1060,7 @@
         <!-- Our Values Slide -->
         <section id="supplier-values" class="slide bg-gray-50">
             <div class="values-card">
-                <div class="values-header space-y-2 text-left">
+                <div class="values-header space-y-2 text-center">
                     <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Our Values</h1>
                 </div>
                 <div class="values-list">
@@ -1406,7 +1439,7 @@
 
         <section id="kabrita-slide-1" class="slide bg-white">
             <div class="pptx-card max-w-5xl space-y-8 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview 2023/2024</h2>
                 <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
                     <img src="kabrita_slide1_img1.png" alt="Kabrita market overview visual showing category performance" class="pptx-primary">
                 </div>
@@ -1415,7 +1448,7 @@
 
         <section id="kabrita-slide-2" class="slide bg-white">
             <div class="pptx-card max-w-5xl space-y-8 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview YTD AUG 2025</h2>
                 <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
                     <img src="kabrita_slide2_img1.png" alt="Kabrita slide summarizing competitive advantages" class="pptx-primary">
                 </div>
@@ -1424,7 +1457,7 @@
 
         <section id="kabrita-slide-3" class="slide bg-white">
             <div class="pptx-card max-w-5xl space-y-8 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview YTD AUG 2025</h2>
                 <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
                     <img src="kabrita_slide3_img1.png" alt="Kabrita shopper focus visual detailing target segments" class="pptx-primary">
                 </div>
@@ -1450,6 +1483,30 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const slideElements = Array.from(document.querySelectorAll('.slide'));
+            const ensureImageVisible = (img) => {
+                if (!img) return;
+                const wrapper = img.closest('.rounded-3xl');
+                if (!wrapper) return;
+                const showFallback = () => {
+                    if (wrapper.querySelector('.image-fallback')) return;
+                    wrapper.innerHTML = '';
+                    const fallback = document.createElement('div');
+                    fallback.className = 'image-fallback';
+                    fallback.textContent = 'Visual coming soon. Please refer to the Kabrita spotlight for full details.';
+                    wrapper.appendChild(fallback);
+                };
+
+                if (img.complete && img.naturalWidth === 0) {
+                    showFallback();
+                }
+
+                img.addEventListener('error', showFallback);
+            };
+
+            ['#kabrita-slide-1 img', '#kabrita-slide-2 img', '#kabrita-slide-3 img', '#kabrita-slide-4 img'].forEach(selector => {
+                ensureImageVisible(document.querySelector(selector));
+            });
+
             slideElements.forEach(slide => {
                 const isCompact = slide.classList.contains('slide-compact');
 
