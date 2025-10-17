@@ -11,10 +11,10 @@
     <!-- html2canvas for downloading the chart as an image -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="preload" as="image" href="kabrita_slide1_img1.png">
-    <link rel="preload" as="image" href="kabrita_slide2_img1.png">
-    <link rel="preload" as="image" href="kabrita_slide3_img1.png">
-    <link rel="preload" as="image" href="kabrita_slide4_img1.png">
+    <link rel="preload" as="image" href="novalac_slide1_img1.png">
+    <link rel="preload" as="image" href="novalac_slide2_img1.png">
+    <link rel="preload" as="image" href="novalac_slide3_img1.png">
+    <link rel="preload" as="image" href="novalac_slide4_img1.png">
     <style>
         :root {
             --primary-green: #00843D;
@@ -1437,38 +1437,38 @@
             </div>
         </section>
 
-        <section id="kabrita-slide-1" class="slide bg-white">
-            <div class="pptx-card max-w-5xl space-y-8 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview 2023/2024</h2>
-                <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                    <img src="kabrita_slide1_img1.png" alt="Kabrita market overview visual showing category performance" class="pptx-primary">
-                </div>
-            </div>
-        </section>
-
-        <section id="kabrita-slide-2" class="slide bg-white">
+        <section id="novalac-slide-1" class="slide bg-white">
             <div class="pptx-card max-w-5xl space-y-8 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview YTD AUG 2025</h2>
                 <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                    <img src="kabrita_slide2_img1.png" alt="Kabrita slide summarizing competitive advantages" class="pptx-primary">
+                    <img src="novalac_slide2_img1.png" alt="Novalac comprehensive product range and specifications" class="pptx-primary">
                 </div>
             </div>
         </section>
 
-        <section id="kabrita-slide-3" class="slide bg-white">
+        <section id="novalac-slide-2" class="slide bg-white">
             <div class="pptx-card max-w-5xl space-y-8 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Performance Overview YTD AUG 2025</h2>
                 <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                    <img src="kabrita_slide3_img1.png" alt="Kabrita shopper focus visual detailing target segments" class="pptx-primary">
+                    <img src="novalac_slide3_img1.png" alt="Novalac innovation highlights and quality standards" class="pptx-primary">
                 </div>
             </div>
         </section>
 
-        <section id="kabrita-slide-4" class="slide bg-white">
+        <section id="novalac-slide-3" class="slide bg-white">
+            <div class="pptx-card max-w-5xl space-y-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Top Performers SKUs YTD AUG 2025</h2>
+                <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
+                    <img src="novalac_slide4_img1.png" alt="Novalac partnership opportunities and benefits" class="pptx-primary">
+                </div>
+            </div>
+        </section>
+
+        <section id="novalac-slide-4" class="slide bg-white">
             <div class="pptx-card max-w-5xl space-y-8 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-green)]">Estimated Performance 2025</h2>
                 <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                    <img src="kabrita_slide4_img1.png" alt="Kabrita activation roadmap visual with phased initiatives" class="pptx-primary">
+                    <img src="novalac_slide1_img1.png" alt="Novalac brand overview and product portfolio" class="pptx-primary">
                 </div>
             </div>
         </section>
@@ -1492,7 +1492,7 @@
                     wrapper.innerHTML = '';
                     const fallback = document.createElement('div');
                     fallback.className = 'image-fallback';
-                    fallback.textContent = 'Visual coming soon. Please refer to the Kabrita spotlight for full details.';
+                    fallback.textContent = 'Visual coming soon. Please refer to the presentation for full details.';
                     wrapper.appendChild(fallback);
                 };
 
@@ -1503,7 +1503,7 @@
                 img.addEventListener('error', showFallback);
             };
 
-            ['#kabrita-slide-1 img', '#kabrita-slide-2 img', '#kabrita-slide-3 img', '#kabrita-slide-4 img'].forEach(selector => {
+            ['#novalac-slide-1 img', '#novalac-slide-2 img', '#novalac-slide-3 img', '#novalac-slide-4 img'].forEach(selector => {
                 ensureImageVisible(document.querySelector(selector));
             });
 
